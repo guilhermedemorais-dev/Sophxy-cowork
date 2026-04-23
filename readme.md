@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./resources/aionui-banner-1.png" alt="AionUi - Cowork with AI Agents" width="100%">
+  <img src="./resources/aionui-banner-1.png" alt="Sophxy Cowork - Cowork with AI Agents" width="100%">
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@
 <p align="center">
 
 [✨ Cowork in Action](#-cowork-in-action) ·
-[🤔 Why Choose AionUi?](#-why-choose-aionui-over-claude-cowork) ·
+[🤔 Why Choose Sophxy Cowork?](#-why-choose-sophxy-cowork-over-claude-cowork) ·
 [🚀 Quick Start](#-quick-start) ·
 [💬 Community](#-community--support)
 
@@ -54,9 +54,9 @@
 
 ## Cowork — AI Agents That Work Alongside You
 
-**AionUi is more than a chat client.** It's a Cowork platform where AI agents work alongside you on your computer — reading files, writing code, browsing the web, and automating tasks. You see everything the agent does, and you're always in control.
+**Sophxy Cowork is more than a chat client.** It's a developer cowork platform where AI agents work alongside you on your computer — reading files, writing code, browsing the web, and automating tasks. You see everything the agent does, and you're always in control.
 
-|                                 | Traditional AI Chat Clients | **AionUi (Cowork)**                                                                          |
+|                                 | Traditional AI Chat Clients | **Sophxy Cowork**                                                                            |
 | :------------------------------ | :-------------------------- | :------------------------------------------------------------------------------------------- |
 | AI can operate on your files    | Limited or No               | **Yes — built-in agent with full file access**                                               |
 | AI can execute multi-step tasks | Limited                     | **Yes — autonomous with your approval**                                                      |
@@ -66,14 +66,14 @@
 | Price                           | Free / Paid                 | **Free & Open Source**                                                                       |
 
 <p align="center">
-  <img src="./resources/offica-ai BANNER-function.png" alt="AionUi Cowork Platform" width="800">
+  <img src="./resources/offica-ai BANNER-function.png" alt="Sophxy Cowork Platform" width="800">
 </p>
 
 ---
 
 ## Built-in Agent — Install & Go, Zero Configuration
 
-AionUi ships with a complete AI agent engine. Unlike tools that require you to install CLI agents separately, **AionUi works the moment you install it**.
+Sophxy Cowork ships with a complete AI agent engine. Unlike tools that require you to install CLI agents separately, **Sophxy Cowork works the moment you install it**.
 
 - **No CLI tools to install** — the agent engine is built in
 - **No complex setup** — sign in with Google or paste any API key
@@ -86,7 +86,7 @@ AionUi ships with a complete AI agent engine. Unlike tools that require you to i
 
 ### **Office assistants — PPT, Word & Excel**
 
-These tracks match what the app actually ships: **Morph PPT** presets and the **`pptx` / `docx` / `xlsx` skills** (see `assistant/` presets and `skills/` in the repo). Want document/table output? AionUi’s built-in **[OfficeCLI](https://github.com/iOfficeAI/OfficeCli)** helps PPT (Morph), Word (`.docx`), and Excel (`.xlsx/.xlsm/.csv`) go from request to deliverable faster and more reliably.
+These tracks match what the app actually ships: **Morph PPT** presets and the **`pptx` / `docx` / `xlsx` skills** (see `assistant/` presets and `skills/` in the repo). Want document/table output? Sophxy Cowork’s built-in **[OfficeCLI](https://github.com/iOfficeAI/OfficeCli)** helps PPT (Morph), Word (`.docx`), and Excel (`.xlsx/.xlsm/.csv`) go from request to deliverable faster and more reliably.
 The three assistant types map to file workflows, and the final outputs are directly editable and reusable.
 
 #### **PPT assistant**
@@ -141,7 +141,7 @@ The three assistant types map to file workflows, and the final outputs are direc
 
 ## Multi-Agent Mode — Already Have CLI Agents? Bring Them In
 
-If you already use Claude Code, Codex, or Qwen Code, AionUi auto-detects them and lets you Cowork with all of them — alongside the built-in agent.
+If you already use Claude Code, Codex, or Qwen Code, Sophxy Cowork auto-detects them and lets you Cowork with all of them — alongside the built-in agent.
 
 **Supported Agents:** Built-in Agent (zero setup) • Claude Code • Codex • Qwen Code • Goose AI • OpenClaw • Augment Code • iFlow CLI • CodeBuddy • Kimi CLI • OpenCode • Factory Droid • GitHub Copilot • Qoder CLI • Mistral Vibe • Nanobot and more
 

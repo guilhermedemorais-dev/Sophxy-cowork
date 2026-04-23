@@ -1,0 +1,143 @@
+{
+  "scheduledTasks": "Tarefas Agendadas",
+  "taskCount": "{{count}} tarefa(s)",
+  "schedule": "Agendamento",
+  "nextRun": "Proxima execucao",
+  "lastRun": "Ultima execucao",
+  "lastError": "Erro",
+  "message": "Mensagem",
+  "goToConversation": "Ir para conversacao",
+  "status": {
+    "active": "Ativo",
+    "paused": "Pausado",
+    "error": "Erro",
+    "unread": "Nova execucao",
+    "unconfigured": "Nenhuma tarefa agendada",
+    "unconfiguredHint": "Nenhuma tarefa agendada ainda. Crie uma com seu Agente!",
+    "createNow": "Criar Agora",
+    "defaultPrompt": "Todos os dias as 10h, pesquise as ultimas noticias de IA, resuma e produza um relatorio de insights."
+  },
+  "actions": {
+    "goTo": "Ver Chat",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "delete": "Excluir"
+  },
+  "confirmDeleteWithConversations": "Tem certeza que deseja excluir esta tarefa agendada? Todas as conversacoes desta tarefa tambem serao excluidas.",
+  "deleteSuccess": "Tarefa excluida",
+  "pauseSuccess": "Tarefa pausada",
+  "resumeSuccess": "Tarefa retomada",
+  "message.badge": "Agendado",
+  "allScheduledTasks": "Todas as Tarefas Agendadas",
+  "noTasks": "Nenhuma tarefa agendada",
+  "runNowSuccess": "Execucao de tarefa triggered",
+  "detail": {
+    "backToAll": "Todas as tarefas agendadas",
+    "runNow": "Executar agora",
+    "description": "Descricao",
+    "agent": "Agente",
+    "instructions": "Instrucoes",
+    "repeats": "Repeticoes",
+    "history": "Historico",
+    "noHistory": "Nenhuma execucao ainda",
+    "notFound": "Tarefa nao encontrada",
+    "executionModeDescriptionNew": "Cada execucao inicia uma nova conversacao, então o contexto anterior nao e carried over. Melhor para relatorios recorrentes ou verificacoes que devem permanecer independentes.",
+    "executionModeDescriptionExisting": "Cada execucao continua na mesma conversacao, entao o contexto e resultados anteriores permanecem disponiveis. Melhor para tarefas de acompanhamento que se baseiam em execucoes anteriores."
+  },
+  "notification": {
+    "taskComplete": "Tarefa Concluida",
+    "scheduledTask": "Tarefa Agendada",
+    "scheduledTaskComplete": "{{title}} - Tarefa agendada concluida",
+    "taskDone": "Tarefa feita"
+  },
+  "page": {
+    "newTask": "Nova tarefa",
+    "description": "Execute tarefas em um agendamento. Voce tambem pode pedir ao Sophxy Cowork em qualquer conversacao para criar uma para voce.",
+    "awakeBanner": "Tarefas agendadas so executam enquanto seu computador estiver acordado.",
+    "keepAwake": "Manter acordado",
+    "keepAwakeTooltip": "Quando habilitado, o Sophxy Cowork impedira seu computador de entrar em suspensao",
+    "createTask": "Criar Tarefa Agendada",
+    "editTask": "Editar Tarefa Agendada",
+    "createSuccess": "Tarefa criada com sucesso",
+    "updateSuccess": "Tarefa atualizada com sucesso",
+    "scheduleHint": "Tarefas agendadas usam um atraso aleatorizado de varios minutos para desempenho do servidor.",
+    "weekday": {
+      "monday": "Segunda-feira",
+      "tuesday": "Terca-feira",
+      "wednesday": "Quarta-feira",
+      "thursday": "Quinta-feira",
+      "friday": "Sexta-feira",
+      "saturday": "Sabado",
+      "sunday": "Domingo"
+    },
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "form": {
+      "name": "Nome",
+      "nameRequired": "Nome e obrigatorio",
+      "namePlaceholder": "Insira o nome da tarefa",
+      "description": "Descricao",
+      "descriptionPlaceholder": "Breve descricao da tarefa",
+      "prompt": "Prompt",
+      "promptRequired": "Prompt e obrigatorio",
+      "promptPlaceholder": "Instrucoes para o agente executar",
+      "frequency": "Frequencia",
+      "cronExpr": "Expressao Cron",
+      "cronExprRequired": "Expressao cron e obrigatoria",
+      "scheduleDesc": "Descricao do Agendamento",
+      "scheduleDescRequired": "Descricao do agendamento e obrigatoria",
+      "scheduleDescPlaceholder": "ex., Toda Segunda-feira as 9:00",
+      "descriptionRequired": "Descricao e obrigatoria",
+      "agent": "Agente",
+      "agentRequired": "Por favor, selecione um agente",
+      "agentPlaceholder": "Selecione o agente para executar esta tarefa",
+      "executionMode": "Modo de Execucao",
+      "newConversation": "Nova conversacao",
+      "existingConversation": "Conversacao em andamento",
+      "newConversationHint": "Comecar fresco a cada execucao",
+      "existingConversationHint": "Continuar construindo em uma conversacao",
+      "executionModeEditHint": "O modo de execucao nao pode ser alterado apos a criacao. Exclua e recrie a tarefa para trocar os modos.",
+      "advancedSettings": "Configuracoes Avancadas",
+      "workspace": "Workspace",
+      "workspacePlaceholder": "Selecione uma pasta",
+      "workspaceHint": "Opcional: defina uma pasta de workspace para operacoes de arquivo",
+      "selectFolder": "Selecionar Pasta",
+      "clearFolder": "Limpar",
+      "model": "Modelo"
+    },
+    "freq": {
+      "manual": "Manual",
+      "hourly": "Por Hora",
+      "daily": "Diario",
+      "weekdays": "Dias Uteis",
+      "weekly": "Semanal",
+      "custom": "Cron personalizado..."
+    },
+    "scheduleDesc": {
+      "manual": "Manual",
+      "hourly": "A cada hora",
+      "dailyAt": "Todos os dias as {{time}}",
+      "weekdaysAt": "Dias uteis as {{time}}",
+      "weeklyAt": "Toda {{day}} as {{time}}"
+    }
+  },
+  "trigger": {
+    "runScheduledTask": "Executar tarefa agendada: {{name}}"
+  },
+  "skill": {
+    "turnIntoSkill": "Transformar esta tarefa em uma skill",
+    "save": "Salvar como Skill",
+    "dismiss": "Dispensar",
+    "preview": "Visualizar conteudo da skill",
+    "saveSuccess": "Skill salva - proximas execucoes usarao ela",
+    "saveFailed": "Falha ao salvar skill"
+  },
+  "error": {
+    "alreadyExists": "Esta conversacao ja tem uma tarefa agendada \"{{name}}\" (ID: {{id}}). Por favor, exclua primeiro antes de criar uma nova, ou use [CRON_LIST] para ver as tarefas existentes.",
+    "missedJob": "⏰ Tarefa agendada \"{{name}}\" nao foi executada durante o sleep do sistema.\nHorario agendado: {{time}}\nO temporizador foi reiniciado e executara no proximo horario agendado.",
+    "jobNotFound": "Tarefa nao encontrada: {{id}}",
+    "conversationNotFound": "Conversacao nao encontrada",
+    "scheduledTimePassed": "O horario agendado ja passou",
+    "conversationBusy": "Conversacao occupada apos {{count}} tentativas"
+  }
+}

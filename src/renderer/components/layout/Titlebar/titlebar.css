@@ -65,16 +65,17 @@
   pointer-events: none;
 }
 
-.app-titlebar__brand-logo {
-  width: 26px;
-  height: 26px;
+.app-titlebar__brand-wordmark {
   display: block;
-  color: inherit;
+  width: min(220px, 100%);
+  height: auto;
+  max-height: 30px;
+  object-fit: contain;
 }
 
-.app-titlebar--mobile .app-titlebar__brand-logo {
-  width: 28px;
-  height: 28px;
+.app-titlebar--mobile .app-titlebar__brand-wordmark {
+  width: min(180px, 100%);
+  max-height: 28px;
 }
 
 .app-titlebar--mobile .app-titlebar__brand {
@@ -82,29 +83,6 @@
   left: 50%;
   transform: translateX(calc(-50% + var(--app-titlebar-mobile-center-offset, 0px)));
   max-width: calc(100% - 180px);
-}
-
-.app-titlebar__brand-mobile {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: 6px;
-  min-width: 0;
-  white-space: nowrap;
-}
-
-.app-titlebar__brand-text {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1;
-  color: inherit;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 42vw;
 }
 
 .app-titlebar__menu {

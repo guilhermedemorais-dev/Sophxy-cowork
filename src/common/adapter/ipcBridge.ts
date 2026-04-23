@@ -1298,6 +1298,31 @@ export const team = {
   renameAgent: bridge.buildProvider<void, { teamId: string; slotId: string; newName: string }>('team.rename-agent'),
   renameTeam: bridge.buildProvider<void, { id: string; name: string }>('team.rename'),
   setSessionMode: bridge.buildProvider<void, { teamId: string; sessionMode: string }>('team.set-session-mode'),
+  // Kanban Task APIs
+  createTask: bridge.buildProvider<
+    import('@process/team/types').TeamTask,
+    {
+      teamId: string;
+      subject: string;
+      description?: string;
+      owner?: string;
+      status?: string;
+      metadata?: Record<string, unknown>;
+    }
+  >('team.create-task'),
+  getTasks: bridge.buildProvider<import('@process/team/types').TeamTask[], { teamId: string }>('team.get-tasks'),
+  updateTask: bridge.buildProvider<
+    import('@process/team/types').TeamTask,
+    {
+      taskId: string;
+      subject?: string;
+      description?: string;
+      status?: string;
+      owner?: string;
+      metadata?: Record<string, unknown>;
+    }
+  >('team.update-task'),
+  deleteTask: bridge.buildProvider<void, { taskId: string }>('team.delete-task'),
   agentStatusChanged: bridge.buildEmitter<import('@process/team/types').ITeamAgentStatusEvent>('team.agent.status'),
   agentSpawned: bridge.buildEmitter<import('@/common/types/teamTypes').ITeamAgentSpawnedEvent>('team.agent.spawned'),
   agentRemoved: bridge.buildEmitter<import('@/common/types/teamTypes').ITeamAgentRemovedEvent>('team.agent.removed'),

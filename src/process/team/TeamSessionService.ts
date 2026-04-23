@@ -15,7 +15,7 @@ import type { ITeamRepository } from './repository/ITeamRepository';
 import type { IWorkerTaskManager } from '@process/task/IWorkerTaskManager';
 import type { IConversationService } from '@process/services/IConversationService';
 import type { AgentType } from '@process/task/agentTypes';
-import { ACP_ROUTED_PRESET_TYPES, type AcpBackendAll } from '@/common/types/acpTypes';
+import { ACP_ROUTED_PRESET_TYPES, PRIMARY_ACP_BACKEND, type AcpBackendAll } from '@/common/types/acpTypes';
 import type { TProviderWithModel } from '@/common/config/storage';
 import { ProcessConfig } from '@process/utils/initStorage';
 import { getAssistantsDir } from '@process/utils/initStorage';
@@ -480,7 +480,7 @@ export class TeamSessionService {
   private resolveBackend(agentType: string, agents: TeamAgent[]): string {
     if (agentType !== 'acp') return agentType;
     const lead = agents.find((a) => a.role === 'lead');
-    return lead && lead.agentType !== 'acp' ? lead.agentType : 'claude';
+    return lead && lead.agentType !== 'acp' ? lead.agentType : PRIMARY_ACP_BACKEND;
   }
 
   private resolveConversationType(agentType: string): AgentType {
@@ -539,9 +539,9 @@ export class TeamSessionService {
     if (!team) throw new Error(`Team "${teamId}" not found`);
     let session!: TeamSession;
     const spawnAgent = async (agentName: string, agentType?: string) => {
-      // Default to the leader's agent type instead of hardcoding 'claude'
+      // Default to the leader's agent type before falling back to the app primary ACP backend.
       const leadAgent = team.agents.find((a) => a.role === 'lead');
-      const resolvedType = agentType || leadAgent?.agentType || 'claude';
+      const resolvedType = agentType || leadAgent?.agentType || PRIMARY_ACP_BACKEND;
       const newAgent = await this.addAgent(teamId, {
         conversationId: '',
         role: 'teammate',

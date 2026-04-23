@@ -19,7 +19,7 @@ import AcpConfigSelector from '@renderer/components/agent/AcpConfigSelector';
 import { getFullAutoMode } from '@renderer/utils/model/agentModes';
 import type { TProviderWithModel } from '@/common/config/storage';
 import { ConfigStorage } from '@/common/config/storage';
-import type { AcpModelInfo, AcpSessionConfigOption } from '@/common/types/acpTypes';
+import { PRIMARY_ACP_BACKEND, type AcpModelInfo, type AcpSessionConfigOption } from '@/common/types/acpTypes';
 import { useModelProviderList } from '@renderer/hooks/agent/useModelProviderList';
 import GuidModelSelector from '@renderer/pages/guid/components/GuidModelSelector';
 
@@ -343,7 +343,7 @@ const CreateTaskDialog: React.FC<CreateTaskDialogProps> = ({
 
     let agentConfig: ICronAgentConfig | undefined;
     let resolvedAgentType: ICreateCronJobParams['agentType'] = (agentType ||
-      'claude') as ICreateCronJobParams['agentType'];
+      PRIMARY_ACP_BACKEND) as ICreateCronJobParams['agentType'];
 
     if (agentKind === 'cli') {
       const agent = cliAgents.find((a) => a.backend === agentId);

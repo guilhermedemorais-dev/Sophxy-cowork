@@ -7,10 +7,11 @@
 import { resolveAgentLogo } from '@/renderer/utils/model/agentLogo';
 import { resolveExtensionAssetUrl } from '@/renderer/utils/platform';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
+import { PRIMARY_ACP_BACKEND } from '@/common/types/acpTypes';
 import type { AcpBackend, AvailableAgent } from '../types';
 import { Plus, Robot } from '@icon-park/react';
 import { Tooltip } from '@arco-design/web-react';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import styles from '../index.module.css';
@@ -32,6 +33,16 @@ const AgentPillBar: React.FC<AgentPillBarProps> = ({
   const isMobile = layout?.isMobile ?? false;
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const orderedAgents = useMemo(() => {
+    const visibleAgents = availableAgents.filter(
+      (agent) => agent.backend !== 'custom' || agent.isExtension || (agent.customAgentId && !agent.isPreset)
+    );
+
+    const primaryAgents = visibleAgents.filter((agent) => agent.backend === PRIMARY_ACP_BACKEND);
+    const remainingAgents = visibleAgents.filter((agent) => agent.backend !== PRIMARY_ACP_BACKEND);
+
+    return [...primaryAgents, ...remainingAgents];
+  }, [availableAgents]);
 
   return (
     <div className='w-full flex justify-center'>
@@ -53,11 +64,7 @@ const AgentPillBar: React.FC<AgentPillBarProps> = ({
           color: 'var(--text-primary)',
         }}
       >
-        {availableAgents
-          .filter(
-            (agent) => agent.backend !== 'custom' || agent.isExtension || (agent.customAgentId && !agent.isPreset)
-          )
-          .map((agent, index) => {
+        {orderedAgents.map((agent, index) => {
             const isSelected = selectedAgentKey === getAgentKey(agent);
             const extensionAvatar = resolveExtensionAssetUrl(agent.isExtension ? agent.avatar : undefined);
             // Remote agents use emoji avatars — not image URLs

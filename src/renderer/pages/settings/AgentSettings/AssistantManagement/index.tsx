@@ -18,7 +18,7 @@
  * prompt content are read-only.
  * Extension assistants are fully read-only.
  */
-import coworkSvg from '@/renderer/assets/icons/cowork.svg';
+import sophxyAgentLogo from '@/renderer/assets/logos/brand/sophxy-agent.png';
 import {
   useAssistantBackends,
   useAssistantEditor,
@@ -47,8 +47,8 @@ const AssistantManagement: React.FC<AssistantManagementProps> = ({ message }) =>
   const navigationState = (location.state as AssistantNavigationState | null) ?? null;
   const avatarImageMap: Record<string, string> = useMemo(
     () => ({
-      'cowork.svg': coworkSvg,
-      '\u{1F6E0}\u{FE0F}': coworkSvg,
+      'cowork.svg': sophxyAgentLogo,
+      '\u{1F6E0}\u{FE0F}': sophxyAgentLogo,
     }),
     []
   );

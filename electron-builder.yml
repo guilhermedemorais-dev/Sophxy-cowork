@@ -1,10 +1,10 @@
-appId: com.aionui.app
-productName: AionUi
-executableName: AionUi
-copyright: Copyright © 2024 AionUi
+appId: com.sophxy.cowork
+productName: Sophxy Cowork
+executableName: sophxy-cowork
+copyright: Copyright © 2026 Sophxy
 
 protocols:
-  - name: AionUi Protocol
+  - name: Sophxy Cowork Protocol
     schemes:
       - aionui
 
@@ -173,15 +173,15 @@ linux:
   icon: resources/app.png
   artifactName: ${productName}-${version}-${os}-${arch}.${ext}
   category: Utility
-  maintainer: aionui
-  vendor: aionui
+  maintainer: sophxy
+  vendor: sophxy
   synopsis: ${description}
   description: ${description}
   desktop:
     entry:
-      Name: AionUi
+      Name: Sophxy Cowork
       Comment: ${description}
-      Icon: aionui
+      Icon: sophxy-cowork
       Categories: Office;Utility;
       MimeType: x-scheme-handler/aionui;
 

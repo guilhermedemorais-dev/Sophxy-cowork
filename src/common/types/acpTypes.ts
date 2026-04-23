@@ -18,7 +18,21 @@
  * 预设助手的主 Agent 类型，用于决定创建哪种类型的对话
  * The primary agent type for preset assistants, used to determine which conversation type to create.
  */
-export type PresetAgentType = 'gemini' | 'claude' | 'codex' | 'codebuddy' | 'opencode' | 'qwen' | 'kiro';
+export type PresetAgentType =
+  | 'gemini'
+  | 'claude'
+  | 'codex'
+  | 'codebuddy'
+  | 'opencode'
+  | 'qwen'
+  | 'kiro'
+  | 'hermes';
+
+/**
+ * Primary ACP backend for Sophxy Cowork.
+ * Use this instead of scattering hardcoded ACP fallbacks.
+ */
+export const PRIMARY_ACP_BACKEND = 'hermes' as const;
 
 /**
  * 使用 ACP 协议的预设 Agent 类型（需要通过 ACP 后端路由）
@@ -34,6 +48,7 @@ export const ACP_ROUTED_PRESET_TYPES: readonly PresetAgentType[] = [
   'codex',
   'qwen',
   'kiro',
+  'hermes',
 ] as const;
 
 export const CODEX_ACP_BRIDGE_VERSION = '0.9.5';
@@ -512,8 +527,8 @@ export const ACP_BACKENDS_ALL: Record<AcpBackendAll, AcpBackendConfig> = {
   },
   hermes: {
     id: 'hermes',
-    name: 'Hermes Agent',
-    description: 'AI agent by Nous Research with 90+ tools, persistent memory, and multi-platform support',
+    name: 'Sophxy Agent',
+    description: 'Sophxy agent runtime with orchestration, persistent memory, and multi-step tool execution',
     cliCommand: 'hermes',
     authRequired: true,
     enabled: true, // ✅ Nous Research Hermes Agent，使用 `hermes acp` 启动

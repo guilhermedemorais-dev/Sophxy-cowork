@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { PRIMARY_ACP_BACKEND } from '@/common/types/acpTypes';
 import { TEAM_SUPPORTED_BACKENDS } from '@/common/types/teamTypes';
 
 /**
@@ -37,7 +38,7 @@ const DOUBT_RULE = `When in doubt, just answer the user directly — only recomm
  * Guides the agent to recommend Team mode when appropriate.
  */
 export function getTeamGuidePrompt(backend?: string): string {
-  const agentType = backend || 'claude';
+  const agentType = backend || PRIMARY_ACP_BACKEND;
   return `## Team Mode
 
 You can create a multi-agent Team for the user.

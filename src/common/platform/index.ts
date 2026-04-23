@@ -5,10 +5,17 @@ import { NodePlatformServices } from './NodePlatformServices';
 let _services: IPlatformServices | null = null;
 
 /**
- * Resolve the dev-mode app name for environment isolation.
- * Centralised so that every call-site stays in sync.
+ * Resolve the dev-mode app display name.
  */
 export function getDevAppName(): string {
+  return 'Sophxy Cowork';
+}
+
+/**
+ * Resolve the dev-mode app storage name for environment isolation.
+ * Kept stable to avoid resetting the existing dev profile.
+ */
+export function getDevAppStorageName(): string {
   const isMultiInstance = process.env.AIONUI_MULTI_INSTANCE === '1';
   return isMultiInstance ? 'AionUi-Dev-2' : 'AionUi-Dev';
 }
@@ -41,8 +48,9 @@ export function getPlatformServices(): IPlatformServices {
         // must apply the dev name here as a safety net.
         if (!app.isPackaged) {
           const devAppName = getDevAppName();
+          const devAppStorageName = getDevAppStorageName();
           app.setName(devAppName);
-          app.setPath('userData', path.join(path.dirname(app.getPath('userData')), devAppName));
+          app.setPath('userData', path.join(path.dirname(app.getPath('userData')), devAppStorageName));
         }
         // Typed as IPlatformPaths so tsc enforces completeness: any new method
         // added to the interface will cause a compile error here if omitted below.

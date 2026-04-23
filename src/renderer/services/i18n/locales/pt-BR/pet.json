@@ -1,0 +1,17 @@
+{
+  "desktopPet": "Mascote de Desktop",
+  "enable": "Habilitar Mascote de Desktop",
+  "size": "Tamanho do Mascote",
+  "sizeSmall": "Pequeno ({{px}}px)",
+  "sizeMedium": "Medio ({{px}}px)",
+  "sizeLarge": "Grande ({{px}}px)",
+  "dnd": "Nao Perturbe",
+  "dndDescription": "Mascote fica ocioso, ignora eventos de IA",
+  "confirmBubble": "Mostrar autorizacoes no mascote",
+  "confirmBubbleDescription": "Quando desativado, as autorizacoes de ferramentas de IA permanecem na janela principal de chat",
+  "pat": "Acariciar",
+  "resetPosition": "Resetar Posicao",
+  "hide": "Ocultar",
+  "showHide": "Mostrar/Ocultar",
+  "desktopOnly": "Mascote de Desktop esta disponivel apenas no aplicativo desktop. Nao pode ser usado no modo WebUI do navegador."
+}

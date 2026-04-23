@@ -1,0 +1,18 @@
+{
+  "plan": "Modo Plano",
+  "default": "Padrao",
+  "acceptEdits": "Aceitar Edicoes",
+  "autoEdit": "Edicao Automatica",
+  "yolo": "YOLO",
+  "yoloNoSandbox": "Totalmente Automatico (Sem Sandbox)",
+  "auto": "Automatico",
+  "dontAsk": "Nao Perguntar",
+  "bypass": "Bypass (YOLO)",
+  "bypassPermissions": "YOLO",
+  "smart": "Inteligente",
+  "build": "Modo Construcao",
+  "permission": "Permissao",
+  "switchMode": "Alternar Modo",
+  "switchSuccess": "Modo alternado com sucesso",
+  "switchFailed": "Falha ao alternar modo"
+}

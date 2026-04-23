@@ -39,6 +39,7 @@ import styles from './index.module.css';
 
 // Agent switcher options — same list as AssistantEditDrawer
 const BUILTIN_AGENT_OPTIONS: { value: string; label: string }[] = [
+  { value: 'hermes', label: 'Sophxy Agent' },
   { value: 'gemini', label: 'Gemini CLI' },
   { value: 'claude', label: 'Claude Code' },
   { value: 'qwen', label: 'Qwen Code' },

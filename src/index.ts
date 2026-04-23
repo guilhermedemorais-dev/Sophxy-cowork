@@ -233,6 +233,7 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
   mainWindow = new BrowserWindow({
     width: windowWidth,
     height: windowHeight,
+    title: 'Sophxy Cowork',
     show: false, // Hide until CSS is loaded to prevent FOUC
     backgroundColor: '#ffffff',
     autoHideMenuBar: true,

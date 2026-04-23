@@ -10,7 +10,7 @@ import { ASSISTANT_PRESETS } from '@/common/config/presets/assistantPresets';
 import type { TChatConversation } from '@/common/config/storage';
 import { ConfigStorage } from '@/common/config/storage';
 import { ipcBridge } from '@/common';
-import CoworkLogo from '@/renderer/assets/icons/cowork.svg';
+import SophxyAgentLogo from '@/renderer/assets/logos/brand/sophxy-agent.png';
 import { resolveExtensionAssetUrl } from '@/renderer/utils/platform';
 import useSWR from 'swr';
 export interface PresetAssistantInfo {
@@ -80,7 +80,7 @@ function normalizeAvatar(avatar: string | undefined): { logo: string; isEmoji: b
   if (!value) return { logo: '🤖', isEmoji: true };
 
   if (value === 'cowork.svg') {
-    return { logo: CoworkLogo, isEmoji: false };
+    return { logo: SophxyAgentLogo, isEmoji: false };
   }
 
   const resolved = resolveExtensionAssetUrl(value) || value;

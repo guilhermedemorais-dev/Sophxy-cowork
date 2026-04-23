@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Input, Select } from '@arco-design/web-react';
 import { useTranslation } from 'react-i18next';
 import AionModal from '@renderer/components/base/AionModal';
 import { useConversationAgents } from '@renderer/pages/conversation/hooks/useConversationAgents';
+import { PRIMARY_ACP_BACKEND } from '@/common/types/acpTypes';
 import { agentKey, filterTeamSupportedAgents, AgentOptionLabel } from './agentSelectUtils';
 
 type Props = {
@@ -18,6 +19,12 @@ const AddAgentModal: React.FC<Props> = ({ visible, onClose, onConfirm }) => {
   const [selectedKey, setSelectedKey] = useState<string | undefined>(undefined);
 
   const allAgents = filterTeamSupportedAgents([...cliAgents]);
+
+  useEffect(() => {
+    if (!visible || selectedKey || allAgents.length === 0) return;
+    const primaryAgent = allAgents.find((agent) => agent.backend === PRIMARY_ACP_BACKEND);
+    setSelectedKey(agentKey(primaryAgent || allAgents[0]));
+  }, [allAgents, selectedKey, visible]);
 
   const handleClose = () => {
     setAgentName('');
@@ -98,7 +105,7 @@ const AddAgentModal: React.FC<Props> = ({ visible, onClose, onConfirm }) => {
           </Select>
           <span className='text-12px text-[var(--color-text-4)]'>
             {t('team.create.supportedAgentsHint', {
-              defaultValue: 'Currently supports Claude and Codex. More agents coming soon.',
+              defaultValue: 'Currently supports Hermes, Claude, Codex, and Gemini in team mode.',
             })}
           </span>
         </div>

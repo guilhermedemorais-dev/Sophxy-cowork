@@ -1,7 +1,7 @@
 {
-  "name": "AionUi",
-  "short_name": "AionUi",
-  "description": "AionUi WebUI for mobile and desktop browsers.",
+  "name": "Sophxy Cowork",
+  "short_name": "Sophxy",
+  "description": "Sophxy Cowork WebUI for developer cowork and agent orchestration.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

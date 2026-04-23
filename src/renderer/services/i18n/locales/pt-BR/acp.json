@@ -1,0 +1,22 @@
+{
+  "auth": {
+    "failed": "Falha na autenticacao do {{backend}}:\n\n{{error}}\n\nPor favor, verifique o status de autenticacao da sua ferramenta CLI local",
+    "console_error": "Detalhes do erro de autenticacao ACP:",
+    "failed_confirm": "Falha na autenticacao ACP do {{backend}}:\n\n{{error}}\n\nDeseja ir para a pagina de configuracao para configurar agora?"
+  },
+  "sendbox": {
+    "placeholder": "Enviar mensagem para {{backend}}..."
+  },
+  "status": {
+    "connecting": "Conectando a {{agent}}...",
+    "connected": "Conectado a {{agent}}",
+    "authenticated": "Autenticado com {{agent}}",
+    "session_active": "Sessao ativa com {{agent}}",
+    "error": "Erro de conexao",
+    "unknown": "Status desconhecido"
+  },
+  "config": {
+    "reasoning_effort": "Esforco de Raciocinio",
+    "default": "Padrao"
+  }
+}

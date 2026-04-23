@@ -10,7 +10,6 @@
  * All places that need to display agent icons should use this utility instead of maintaining separate lists
  */
 
-import AionLogo from '@/renderer/assets/logos/brand/aion.svg';
 import AuggieLogo from '@/renderer/assets/logos/brand/auggie.svg';
 import ClaudeLogo from '@/renderer/assets/logos/ai-major/claude.svg';
 import CursorLogo from '@/renderer/assets/logos/tools/coding/cursor.png';
@@ -20,7 +19,6 @@ import DroidLogo from '@/renderer/assets/logos/brand/droid.svg';
 import GeminiLogo from '@/renderer/assets/logos/ai-major/gemini.svg';
 import GitHubLogo from '@/renderer/assets/logos/tools/github.svg';
 import GooseLogo from '@/renderer/assets/logos/tools/goose.svg';
-import HermesLogo from '@/renderer/assets/logos/brand/hermes.svg';
 import IflowLogo from '@/renderer/assets/logos/tools/iflow.svg';
 import KimiLogo from '@/renderer/assets/logos/ai-china/kimi.svg';
 import MistralLogo from '@/renderer/assets/logos/ai-major/mistral.svg';
@@ -30,6 +28,7 @@ import OpenCodeLogoDark from '@/renderer/assets/logos/tools/coding/opencode-dark
 import OpenCodeLogoLight from '@/renderer/assets/logos/tools/coding/opencode-light.svg';
 import QoderLogo from '@/renderer/assets/logos/tools/coding/qoder.png';
 import QwenLogo from '@/renderer/assets/logos/ai-china/qwen.svg';
+import SophxyAgentLogo from '@/renderer/assets/logos/brand/sophxy-agent.png';
 
 /**
  * Agent Logo 映射表
@@ -39,7 +38,7 @@ import QwenLogo from '@/renderer/assets/logos/ai-china/qwen.svg';
  * Note: keys are lowercase, supports multiple variants (e.g., openclaw-gateway and openclaw)
  */
 const AGENT_LOGO_MAP = {
-  aionrs: AionLogo,
+  aionrs: SophxyAgentLogo,
   claude: ClaudeLogo,
   gemini: GeminiLogo,
   qwen: QwenLogo,
@@ -48,7 +47,7 @@ const AGENT_LOGO_MAP = {
   codebuddy: CodeBuddyLogo,
   droid: DroidLogo,
   goose: GooseLogo,
-  hermes: HermesLogo,
+  hermes: SophxyAgentLogo,
   auggie: AuggieLogo,
   kimi: KimiLogo,
   opencode: OpenCodeLogoLight,

@@ -6,6 +6,8 @@
 
 import { ipcBridge } from '@/common';
 import type { TeamSessionService } from '@process/team/TeamSessionService';
+import { SqliteTeamRepository } from '@process/team/repository/SqliteTeamRepository';
+import type { TeamTask } from '@process/team/types';
 
 /**
  * Wrap an async provider handler so that unhandled rejections are caught and
@@ -109,6 +111,52 @@ export function initTeamBridge(teamSessionService: TeamSessionService): void {
   ipcBridge.team.ensureSession.provider(
     safeProvider(async ({ teamId }) => {
       await teamSessionService.getOrStartSession(teamId);
+    })
+  );
+
+  // Kanban Task Providers
+  const taskRepo = new SqliteTeamRepository();
+
+  ipcBridge.team.createTask.provider(
+    safeProvider(async ({ teamId, subject, description, owner, status, metadata }) => {
+      const task: TeamTask = {
+        id: `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        teamId,
+        subject,
+        description,
+        status: (status as TeamTask['status']) || 'pending',
+        owner,
+        blockedBy: [],
+        blocks: [],
+        metadata: metadata || {},
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      };
+      return taskRepo.createTask(task);
+    })
+  );
+
+  ipcBridge.team.getTasks.provider(
+    safeProvider(async ({ teamId }) => {
+      return taskRepo.findTasksByTeam(teamId);
+    })
+  );
+
+  ipcBridge.team.updateTask.provider(
+    safeProvider(async ({ taskId, subject, description, status, owner, metadata }) => {
+      const updates: Partial<TeamTask> = {};
+      if (subject !== undefined) updates.subject = subject;
+      if (description !== undefined) updates.description = description;
+      if (status !== undefined) updates.status = status as TeamTask['status'];
+      if (owner !== undefined) updates.owner = owner;
+      if (metadata !== undefined) updates.metadata = metadata;
+      return taskRepo.updateTask(taskId, updates);
+    })
+  );
+
+  ipcBridge.team.deleteTask.provider(
+    safeProvider(async ({ taskId }) => {
+      await taskRepo.deleteTask(taskId);
     })
   );
 }

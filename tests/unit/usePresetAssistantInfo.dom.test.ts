@@ -48,7 +48,7 @@ vi.mock('../../src/common/config/presets/assistantPresets', () => ({
   ASSISTANT_PRESETS: [],
 }));
 
-vi.mock('../../src/renderer/assets/icons/cowork.svg', () => ({ default: 'cowork.svg' }));
+vi.mock('../../src/renderer/assets/logos/brand/sophxy-agent.png', () => ({ default: 'sophxy-agent.png' }));
 
 vi.mock('../../src/renderer/utils/platform', () => ({
   resolveExtensionAssetUrl: vi.fn(() => null),

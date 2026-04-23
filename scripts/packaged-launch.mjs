@@ -27,11 +27,16 @@ function killProcessByName(name) {
 function resolvePackagedApp(projectRoot) {
   const outDir = path.join(projectRoot, 'out');
   if (!fs.existsSync(outDir)) return null;
+  const windowsExecutables = ['sophxy-cowork.exe', 'AionUi.exe'];
+  const macExecutables = ['sophxy-cowork', 'Sophxy Cowork', 'AionUi'];
+  const linuxExecutables = ['sophxy-cowork', 'Sophxy Cowork', 'aionui', 'AionUi'];
 
   if (process.platform === 'win32') {
     for (const dir of ['win-unpacked', 'win-x64-unpacked', 'win-arm64-unpacked']) {
-      const exe = path.join(outDir, dir, 'AionUi.exe');
-      if (fs.existsSync(exe)) return { executablePath: exe, cwd: path.join(outDir, dir) };
+      for (const name of windowsExecutables) {
+        const exe = path.join(outDir, dir, name);
+        if (fs.existsSync(exe)) return { executablePath: exe, cwd: path.join(outDir, dir) };
+      }
     }
   } else if (process.platform === 'darwin') {
     for (const dir of ['mac-arm64', 'mac-x64', 'mac', 'mac-universal']) {
@@ -39,14 +44,16 @@ function resolvePackagedApp(projectRoot) {
       if (!fs.existsSync(macDir)) continue;
       const appBundle = fs.readdirSync(macDir).find((f) => f.endsWith('.app'));
       if (!appBundle) continue;
-      const exe = path.join(macDir, appBundle, 'Contents', 'MacOS', 'AionUi');
-      if (fs.existsSync(exe)) return { executablePath: exe, cwd: macDir };
+      for (const name of macExecutables) {
+        const exe = path.join(macDir, appBundle, 'Contents', 'MacOS', name);
+        if (fs.existsSync(exe)) return { executablePath: exe, cwd: macDir };
+      }
     }
   } else {
     for (const dir of ['linux-unpacked', 'linux-x64-unpacked', 'linux-arm64-unpacked']) {
       const dirPath = path.join(outDir, dir);
       if (!fs.existsSync(dirPath)) continue;
-      for (const name of ['aionui', 'AionUi']) {
+      for (const name of linuxExecutables) {
         const exe = path.join(dirPath, name);
         if (fs.existsSync(exe)) return { executablePath: exe, cwd: dirPath };
       }
@@ -70,6 +77,8 @@ async function main() {
   }
 
   if (shouldClean) {
+    await killProcessByName('sophxy-cowork.exe');
+    await killProcessByName('Sophxy Cowork');
     await killProcessByName('AionUi.exe');
     await killProcessByName('AionUi');
     await killProcessByName('electron.exe');

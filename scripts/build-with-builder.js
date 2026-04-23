@@ -521,16 +521,19 @@ try {
 
   if (process.platform === 'win32' && builderArgs.includes('--win')) {
     const winUnpackedDir = path.join(outDir, 'win-unpacked');
+    const runningExecutables = ['sophxy-cowork.exe', 'AionUi.exe'];
     let cleaned = tryRemoveDir(winUnpackedDir);
     if (!cleaned) {
-      const aionRunning = isProcessRunningWindows('AionUi.exe');
+      const appRunning = runningExecutables.some((name) => isProcessRunningWindows(name));
       const electronRunning = isProcessRunningWindows('electron.exe');
-      if (aionRunning || electronRunning) {
-        console.log('⚠️  Detected running AionUi/Electron process. Attempting to close...');
-        killWindowsProcesses(['AionUi.exe', 'electron.exe']);
+      if (appRunning || electronRunning) {
+        console.log('⚠️  Detected running Sophxy Cowork/AionUi/Electron process. Attempting to close...');
+        killWindowsProcesses([...runningExecutables, 'electron.exe']);
         cleaned = tryRemoveDir(winUnpackedDir);
         if (!cleaned) {
-          console.log('⚠️  Directory still locked. Please close any running AionUi/Electron processes and retry.');
+          console.log(
+            '⚠️  Directory still locked. Please close any running Sophxy Cowork/AionUi/Electron processes and retry.'
+          );
         }
       }
     }
@@ -545,16 +548,19 @@ try {
   try {
     buildWithDmgRetry(builderCommand, targetArch);
   } catch (error) {
-    const winExePath = path.join(outDir, 'win-unpacked', 'AionUi.exe');
+    const winExeCandidates = ['sophxy-cowork.exe', 'AionUi.exe'].map((name) => path.join(outDir, 'win-unpacked', name));
     const firstError = formatExecError(error);
     const canRetryWithoutExecutableEdit =
-      process.platform === 'win32' && isWindowsBuild && process.env.CI !== 'true' && fs.existsSync(winExePath);
+      process.platform === 'win32' &&
+      isWindowsBuild &&
+      process.env.CI !== 'true' &&
+      winExeCandidates.some((exePath) => fs.existsSync(exePath));
 
     if (!canRetryWithoutExecutableEdit) {
       throw error;
     }
 
-    console.log('⚠️  Windows local build failed after AionUi.exe was produced.');
+    console.log('⚠️  Windows local build failed after a packaged executable was produced.');
     if (firstError) {
       console.log('   First failure summary:');
       console.log(
@@ -567,7 +573,7 @@ try {
     }
     console.log('   Retrying local build with win.signAndEditExecutable=false...');
     console.log('   This fallback is intended for transient rcedit / file-lock failures on developer machines.');
-    killWindowsProcesses(['AionUi.exe', 'electron.exe']);
+    killWindowsProcesses(['sophxy-cowork.exe', 'AionUi.exe', 'electron.exe']);
     cleanupWindowsPackOutput();
 
     try {

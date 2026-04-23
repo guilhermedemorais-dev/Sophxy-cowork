@@ -1,0 +1,64 @@
+{
+  "sider": {
+    "title": "Equipes",
+    "createTeam": "Nova Equipe",
+    "pin": "Fixar",
+    "unpin": "Desfixar",
+    "rename": "Renomear",
+    "delete": "Excluir",
+    "renameTitle": "Renomear Equipe",
+    "renamePlaceholder": "Nome da equipe",
+    "deleteConfirm": "Excluir esta equipe?",
+    "deleteConfirmContent": "Esta acao nao pode ser desfeita.",
+    "deleteOk": "Excluir",
+    "deleteCancel": "Cancelar",
+    "renameOk": "Salvar",
+    "renameCancel": "Cancelar",
+    "renameSuccess": "Equipe renomeada",
+    "deleteSuccess": "Equipe excluida"
+  },
+  "addAgent": {
+    "title": "Adicionar Agente",
+    "name": "Nome do Agente",
+    "namePlaceholder": "Insira o nome do agente",
+    "type": "Tipo de Agente",
+    "typePlaceholder": "Selecione o tipo de agente",
+    "confirm": "Adicionar"
+  },
+  "newAgent": "Novo Agente",
+  "noMessages": "Nenhuma mensagem ainda.",
+  "agentNotConfigured": "Agente nao configurado ainda.",
+  "sendBox": {
+    "placeholder": "Mensagem para agente..."
+  },
+  "create": {
+    "title": "Criar Equipe",
+    "namePlaceholder": "Nome da equipe",
+    "dispatchAgentPlaceholder": "Selecione o lider da equipe",
+    "subAgentsPlaceholder": "Selecione sub-agentes",
+    "workspacePlaceholder": "Caminho do workspace (opcional)",
+    "confirm": "Criar Equipe",
+    "noSupportedAgents": "Nenhum agente suportado instalado",
+    "supportedAgentsHint": "Atualmente suporta Claude e Codex. Mais agentes em breve.",
+    "leaderDesc": "Entende seus objetivos e coordena agentes para completar tarefas",
+    "step": {
+      "dispatch": "Lider da Equipe",
+      "subAgents": "Sub-Agentes",
+      "workspace": "Workspace"
+    },
+    "nameRequired": "Por favor, insira um nome para a equipe",
+    "leaderRequired": "Por favor, selecione um lider da equipe",
+    "selectFolder": "Selecionar pasta",
+    "recentLabel": "Recente",
+    "chooseDifferentFolder": "Escolha uma pasta diferente",
+    "error": "Falha ao criar equipe"
+  },
+  "emptyState": {
+    "subtitle": "Descreva seu objetivo e eu farei a equipe trabalhar nele",
+    "suggestions": {
+      "debate": "Organize um debate com agentes defendendo diferentes lados",
+      "interview": "Planeje uma entrevista detalhada entre agentes",
+      "expert_review": "Tenha multiplos especialistas analisando o mesmo problema"
+    }
+  }
+}

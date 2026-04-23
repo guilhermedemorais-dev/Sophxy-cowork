@@ -1,0 +1,26 @@
+{
+  "pageTitle": "Sophxy Cowork - Entrar",
+  "brand": "Sophxy Cowork",
+  "subtitle": "Bem-vindo de volta, por favor entre na sua conta",
+  "username": "Nome de usuario",
+  "usernamePlaceholder": "Insira seu nome de usuario",
+  "password": "Senha",
+  "passwordPlaceholder": "Insira sua senha",
+  "rememberMe": "Lembrar-me",
+  "submit": "Entrar",
+  "submitting": "Entrando...",
+  "success": "Login bem-sucedido! Redirecionando...",
+  "showPassword": "Mostrar senha",
+  "hidePassword": "Ocultar senha",
+  "languageToggle": "Mudar idioma",
+  "footerPrimary": "Transforme sua IA de linha de comando",
+  "footerSecondary": "Moderno e Eficiente",
+  "errors": {
+    "empty": "Por favor, insira nome de usuario e senha",
+    "invalidCredentials": "Nome de usuario ou senha invalidos",
+    "tooManyAttempts": "Muitas tentativas, por favor tente novamente mais tarde",
+    "networkError": "Falha na conexao, por favor tente novamente",
+    "serverError": "Erro do servidor, por favor tente novamente mais tarde",
+    "unknown": "Falha no login, por favor tente novamente"
+  }
+}

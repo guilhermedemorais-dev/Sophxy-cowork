@@ -1,0 +1,30 @@
+{
+  "health": {
+    "detectedError": "Erro detectado no agente atual ({{agent}})",
+    "autoSwitching": ". O sistema tentara alternar automaticamente.",
+    "evaluating": "Avaliando latencia de rede e disponibilidade do modelo...",
+    "checking": "Verificando endpoint {{agent}}...",
+    "foundBest": "Melhor alternativa encontrada",
+    "recommendSwitch": "Recomendado",
+    "available": "Disponivel",
+    "lowLatency": "Baixa Latencia",
+    "mediumLatency": "Latencia Media",
+    "highLatency": "Alta Latencia",
+    "bestMatch": "Melhor Opcao",
+    "noAvailable": "Nenhum agente disponivel no ambiente atual",
+    "checkConfig": "Por favor, verifique a configuracao ou tente novamente mais tarde"
+  },
+  "setup": {
+    "connectionError": "Erro de Conexao",
+    "notConfigured": "{{agent}} nao esta configurado",
+    "authRequired": "Autenticacao ou chave de API e necessaria para usar este agente.",
+    "findingAlternatives": "Buscando alternativas disponiveis...",
+    "checkingAgent": "Verificando {{agent}}...",
+    "alternativesFound": "{{count}} alternativas disponiveis encontradas",
+    "autoSwitching": "Alternando automaticamente para o melhor agente disponivel...",
+    "configError": "Erro de configuracao. Por favor, verifique suas configuracoes ou selecione uma alternativa:",
+    "noAlternatives": "Nenhum agente disponivel encontrado",
+    "configureFirst": "Por favor, configure um agente nas Configuracoes primeiro.",
+    "switching": "Alternando agente..."
+  }
+}

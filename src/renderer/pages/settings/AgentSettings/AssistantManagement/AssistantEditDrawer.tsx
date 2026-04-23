@@ -286,6 +286,7 @@ const AssistantEditDrawer: React.FC<AssistantEditDrawerProps> = ({
               disabled={isReadonlyAssistant}
             >
               {[
+                { value: 'hermes', label: 'Sophxy Agent' },
                 { value: 'gemini', label: 'Gemini CLI' },
                 { value: 'claude', label: 'Claude Code' },
                 { value: 'qwen', label: 'Qwen Code' },

@@ -4,6 +4,7 @@ import type { RefInputType } from '@arco-design/web-react/es/Input/interface';
 import { FolderOpen, Close, Robot, Folder, FolderPlus, Check, Down } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { ipcBridge } from '@/common';
+import { PRIMARY_ACP_BACKEND } from '@/common/types/acpTypes';
 import type { TTeam, TeamAgent } from '@/common/types/teamTypes';
 import type { AvailableAgent } from '@renderer/utils/model/agentTypes';
 import { getAgentLogo } from '@renderer/utils/model/agentLogo';
@@ -80,6 +81,12 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
       setTimeout(() => nameInputRef.current?.focus(), 50);
     }
   }, [visible]);
+
+  useEffect(() => {
+    if (!visible || dispatchAgentKey || allAgents.length === 0) return;
+    const primaryAgent = allAgents.find((agent) => resolveTeamAgentType(agent, 'acp') === PRIMARY_ACP_BACKEND);
+    setDispatchAgentKey(agentKey(primaryAgent || allAgents[0]));
+  }, [allAgents, dispatchAgentKey, visible]);
 
   useEffect(() => {
     if (!wsDropdownVisible) return;

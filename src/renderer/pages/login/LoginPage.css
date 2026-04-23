@@ -145,8 +145,10 @@ body.login-page-active {
 
 .login-page__logo svg,
 .login-page__logo img {
-  width: 64px;
-  height: 64px;
+  width: min(220px, 100%);
+  height: auto;
+  max-height: 64px;
+  object-fit: contain;
   animation: login-pulse 3s infinite;
 }
 
@@ -388,9 +390,10 @@ body.login-page-active {
     font-size: 14px;
   }
 
-  .login-page__logo svg {
-    width: 60px;
-    height: 60px;
+  .login-page__logo svg,
+  .login-page__logo img {
+    width: min(180px, 100%);
+    max-height: 60px;
   }
 
   .login-page__background-circle {

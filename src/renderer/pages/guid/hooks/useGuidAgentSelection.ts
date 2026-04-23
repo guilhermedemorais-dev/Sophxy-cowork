@@ -8,7 +8,7 @@ import { ipcBridge } from '@/common';
 import { DEFAULT_CODEX_MODELS } from '@/common/types/codex/codexModels';
 import type { IProvider } from '@/common/config/storage';
 import { ConfigStorage } from '@/common/config/storage';
-import type { AcpSessionConfigOption } from '@/common/types/acpTypes';
+import { PRIMARY_ACP_BACKEND, type AcpSessionConfigOption } from '@/common/types/acpTypes';
 import type { AcpBackend, AcpBackendConfig, AcpModelInfo, AvailableAgent, EffectiveAgentInfo } from '../types';
 import { getAgentModes } from '@/renderer/utils/model/agentModes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -230,11 +230,12 @@ export const useGuidAgentSelection = ({
           }
         }
 
-        // No saved preference or saved agent no longer available — default to first agent
-        const firstAgent = availableAgents[0];
-        if (firstAgent) {
-          const firstKey = getAgentKey(firstAgent);
-          _setSelectedAgentKey(firstKey);
+        // No saved preference or saved agent no longer available — prefer the app primary backend.
+        const primaryAgent = availableAgents.find((agent) => agent.backend === PRIMARY_ACP_BACKEND);
+        const defaultAgent = primaryAgent || availableAgents[0];
+        if (defaultAgent) {
+          const defaultKey = getAgentKey(defaultAgent);
+          _setSelectedAgentKey(defaultKey);
         }
       } catch (error) {
         console.error('Failed to load last selected agent:', error);

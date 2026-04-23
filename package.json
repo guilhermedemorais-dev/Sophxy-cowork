@@ -1,12 +1,11 @@
 {
-  "name": "AionUi",
+  "name": "sophxy-cowork",
   "version": "1.9.12",
-  "description": "Transform your command-line AI agent into a modern, efficient AI Chat interface.",
+  "description": "Developer cowork workspace for CLI agents, skills, and operational pipelines.",
   "keywords": [],
   "license": "Apache-2.0",
   "author": {
-    "name": "AionUi",
-    "email": "service@aionui.com"
+    "name": "Sophxy"
   },
   "main": "./out/main/index.js",
   "scripts": {
@@ -241,5 +240,5 @@
   "patchedDependencies": {
     "7zip-bin@5.2.0": "patches/7zip-bin@5.2.0.patch"
   },
-  "productName": "AionUi"
+  "productName": "Sophxy Cowork"
 }
